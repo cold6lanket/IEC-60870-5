@@ -580,7 +580,10 @@ parse_cp56(<<
   try
     DateTime =
       {{Year + ?CURRENT_MILLENNIUM, Month, Day}, {Hours, Minutes, millis_to_seconds(Millis)}},
-    [UTC] = calendar:local_time_to_universal_time_dst(DateTime),
+    %% DST is left to the C library: calendar:local_time_to_universal_time_dst/1
+    %% also asks mktime for the DST variant, and in a zone without DST glibc then
+    %% probes ~900 times under its global timezone lock
+    UTC = erlang:localtime_to_universaltime(DateTime),
     GregorianSeconds = calendar:datetime_to_gregorian_seconds(UTC),
     seconds_to_millis(GregorianSeconds - ?UNIX_EPOCH_SECONDS) + (Millis rem ?MILLIS_IN_SECOND)
   catch
