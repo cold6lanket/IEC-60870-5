@@ -143,9 +143,11 @@ unsubscribe(#?MODULE{name = Name}, PID, Address) when is_pid(PID) ->
 unsubscribe(_, _, _) ->
   throw(bad_arg).
 
+%% Removes the subscription made by subscribe/2 (the 'update' topic)
+%% and the per-address subscriptions for the objects in the storage
 unsubscribe(Reference, PID) when is_pid(PID) ->
   AddressList = [Address || {Address, _} <- read(Reference)],
-  unsubscribe(Reference, AddressList);
+  unsubscribe(Reference, PID, [update | AddressList]);
 unsubscribe(_, _) ->
   throw(bad_arg).
 

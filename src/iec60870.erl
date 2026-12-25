@@ -55,7 +55,7 @@ unsubscribe(ClientOrServer, SubscriberPID, Address) ->
 
 unsubscribe(ClientOrServer, SubscriberPID) ->
   Module = element(1, ClientOrServer),
-  Module:remove_subscriber(ClientOrServer, SubscriberPID).
+  Module:unsubscribe(ClientOrServer, SubscriberPID).
 
 write(ClientOrServer, IOA, Value) ->
   Module = element(1, ClientOrServer),
